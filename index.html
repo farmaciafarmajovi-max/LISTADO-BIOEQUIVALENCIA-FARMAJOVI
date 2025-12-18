@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Listados de Bioequivalencia (ISP) – Chile | Actualizados | Web FarmaJovi</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #000000;
+      --muted: #000000;
+      --card: #ffffff;
+      --border: #d1d5db;
+      --shadow: 0 10px 25px rgba(0,0,0,.06);
+      --accent: #c0266d;
+      --accent2: #db2777;
+      --chip: #fce7f3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: linear-gradient(180deg, #fff 0%, #fff 45%, #fff7fb 100%);
+      color: var(--text);
+    }
+    header {
+      padding: 28px 16px 8px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .brand { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+    .badge {
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0,0,0,.04);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .dot {
+      width:10px; height:10px; border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, var(--accent2), var(--accent));
+      box-shadow: 0 0 0 3px rgba(236,72,153,.15);
+    }
+    h1 {
+      margin: 14px 0 6px;
+      font-size: clamp(20px, 2.4vw, 30px);
+      line-height: 1.15;
+    }
+    .subtitle { margin: 0 0 16px; color: #f2a7c6; font-size: 14px; line-height: 1.5; max-width: 980px; }
+    .panel {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      padding: 0 16px 28px;
+    }
+    .controls {
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .search { flex: 1 1 320px; position: relative; }
+    .search input {
+      width: 100%;
+      padding: 12px 12px 12px 38px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      outline: none;
+      font-size: 14px;
+    }
+    .search input:focus {
+      border-color: rgba(236,72,153,.65);
+      box-shadow: 0 0 0 4px rgba(236,72,153,.15);
+    }
+    .search .icon {
+      position:absolute;
+      left: 12px; top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 16px;
+      user-select:none;
+    }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .tabbtn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--text);
+      user-select:none;
+    }
+    .tabbtn.active { border-color:#c0266d; background: #ffffff; color:#111111; font-weight:600; }
+    .meta {
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-left:auto;
+    }
+    .meta .pill {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .content {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .tab { display:none; padding: 10px; }
+    .tab.active { display:block; }
+    .hint { padding: 10px 12px 0; color: #f2a7c6; font-size: 13px; }
+    .tablewrap {
+      width: 100%;
+      overflow: auto;
+      border-radius: 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 860px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      vertical-align: top;
+    }
+    th { position: sticky; top: 0; background: #ffffff; z-index: 1; font-weight: 700; color:#111111; }
+    tr.hidden { display:none; }
+    .footer { max-width: 1200px; margin: 0 auto; padding: 0 16px 24px; color: #f2a7c6; font-size: 12px; line-height: 1.5; }
+    .footer strong { color: var(--text); }
+    @media (max-width: 640px) {
+      table { min-width: 720px; }
+      .meta { width: 100%; justify-content:flex-start; margin-left: 0; }
+    }
+    :root { --bg: #ffffff; --card:#121826; --text: #000000; --muted: #000000; --border: #d1d5db; --accent: #c0266d; }
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:linear-gradient(180deg,#070a0f, #0b0f14);color:var(--text)}
+header{padding:28px 16px;border-bottom:1px solid var(--border);background:rgba(18,24,38,.55);backdrop-filter: blur(10px);position:sticky;top:0;z-index:5}
+h1{margin:0 0 6px;font-size:20px}
+p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+.card{background:rgba(18,24,38,.72);border:1px solid var(--border);border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{margin:0 0 8px;font-size:18px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-size:12px;margin-left:8px}
+.table-controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 8px}
+.search{width:min(520px,100%);padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0c121c;color:var(--text);outline:none}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(106,169,255,.18)}
+.count{color:var(--muted);font-size:13px}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th { position: sticky; top: 0; background: #ffffff; z-index: 1; font-weight: 700; color:#111111; }
+tr:hover td{background:rgba(106,169,255,.06)}
+.footer { max-width: 1200px; margin: 0 auto; padding: 0 16px 24px; color: #f2a7c6; font-size: 12px; line-height: 1.5; }
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+:root { --bg: #ffffff; --card:#121826; --text: #000000; --muted: #000000; --border: #d1d5db; --accent: #c0266d; }
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;background:linear-gradient(180deg,#070a0f, #0b0f14);color:var(--text)}
+header{padding:28px 16px;border-bottom:1px solid var(--border);background:rgba(18,24,38,.55);backdrop-filter: blur(10px);position:sticky;top:0;z-index:5}
+h1{margin:0 0 6px;font-size:20px}
+p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+.card{background:rgba(18,24,38,.72);border:1px solid var(--border);border-radius:16px;padding:16px;margin:16px 0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{margin:0 0 8px;font-size:18px}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid var(--border);color:var(--muted);font-size:12px;margin-left:8px}
+.table-controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 8px}
+.search{width:min(520px,100%);padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0c121c;color:var(--text);outline:none}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(106,169,255,.18)}
+.count{color:var(--muted);font-size:13px}
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+th { position: sticky; top: 0; background: #ffffff; z-index: 1; font-weight: 700; color:#111111; }
+tr:hover td{background:rgba(106,169,255,.06)}
+.footer { max-width: 1200px; margin: 0 auto; padding: 0 16px 24px; color: #f2a7c6; font-size: 12px; line-height: 1.5; }
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+
+      <img src="data:image/jpeg;base64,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zPaBXXlpn0dOXTXGi5ASwCygglBBBLlZy3xOWJvPfpSaAzy6eZrX0/H7tecLhVJQSwAAAASwSwiwmdQzjeV58u3OXg1l0mdSbx347m/Vrl1QEAAAdOemfTvj21xi5uaxia7Z4xrrjEmt5zJrUhbABQAAAABUd+Xe8+fLvzuPNy9HFvImuns8fe59QvK2aPJnecejKxVhe++XXXHoLzASiCyhYJAEsJm5XHn6+drHbl2x30BLlceT0cl+l2xvfkAtABKIAAABKJKJLFk1DOd5OeOvOa4Y68m5NSdMVib9Xbh3ShkAABYT0XguNzBrUylqAFAAAAAAAAASdU67NcM46YTjx9HJrztZb114dY92uXXXFrNMcPV5s9cyydAXXfz97z63G9cgRKSCqlIAIksWc98zjw68HTfbn0x2oSZ1zXjvh7rn10151lKUgAIogAAAIsWLIk1DM1FxjphePLvxnTEuZ0nPtqanqx0uQQAAAAAAAAAAAAAAAQrOF6Yx0i+3n13wSmM53mufPtyjz47cW5057mvT6fH69c9JWdeT1cJvlNZz2Bb24dbjr059NcQRKIEoWBBBmxc8unA489SduvTG89BEnLpxa8/1vl/W1x6C8lUUIAAAAACKWAioyozNZWY3lrlnvJrl0RdzBbklBQAAAAAAAAAAACQ1MYXtOOZrrnmmtWd0nonXfm1S8wqSxM8+vNePD08JeeodOvt8PsY6C41z3F801nHeBpvGk9G+e9cNC5AgSggVLCZ1gxw7eZeVmp27azrOksMcO3ma19X530teerLi2UoIAAAAAAZXTnmXrOMa655ya3MGtSSKhbAABQAAAAAAAACCzOV6OEmu2OEm+2eMmusxZbWydHW8r1b6cNamryCwEgM46YOXH0cZrgsb36vL3T1C87Zo8mdZx6IFWU775dNceguAICggREJnWF5eb0eZcbx0z366llZ1lefl9Pka93u8ns35LBLQoIAoi5Kxia7TzxrtnnJrTBrUiUgqCoACiAAABQAAAABCzlia754Ym++eGZvtnmmtZJoCuvfXLy693XXLx9esuLcS56OdN9+Pa8yy5BIsJneTny7cl8+d4m9d+HY9lzbzusaPNjpzz3SyaBevTl1vLqNcgEEoIFksM43zOPn7cGp059c9+tlhm5Xj5PV5Wvr+jj2346CgoEeSa9GeFnTcwa1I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AP8A/ffff/8A33333333/wD/APf/AP8A/wD/AP8A/wD/AP8A/wD/AP8A999999/999999999999BA/8A/wD3333/AP8Afff/AH3/AN9//wD/AP8A9/8A8w84w8wsvv8A/wD/AP8A/wD/AP8A/wD99999/wD/AH33333332MH333323333/33333/AP8A/f8A/wD7zDCCKLGAOKHGCCCS3/8Afffff/8A/wD99/8A/fffffffQQf/AHX3/wD5/wD/AH33333/AP8AecsohiHriDgxjnvxjzT9RCgst/8A/wD/AP8A33//AN999/8A/wD33+AH3333333333333/8A/wD+wwiAinD80oAQQcfbTfTs3LPoAgkv/wD/AP8A/fffffffffffQBf/AP8A/wDfffff/f8A/wD/APwhlOybnvLjgt/+889/6AHMdbXwvJAggtPf/wD333/3333/AN9BE99//wDbff8A/wD99/8A4ghavT/Os7xu2oQwgw80gJ0BtxsfXUWBAgt//wD/AP8Affffff8A30EDP/8A/wDff/8A/wD/AP8AsILxk/zqdqmkUYqLLLIJLKKI4RKO6rn0w+IMILf/AP8A/wD/AN9//wD/AMMHX3333nz/AP8A/wDsIitZzzoupl5LI4H0+asd59UUoqIYDC+rm24wAIJX333/AP8AffffQQf/AH3333//AP8A+wkkfvPJ3HasgnLEuJMcAznvnppS2DiomEolNXIwAgk9ffffff8A30EP33/33/8A/wD/AOJJdzzyJgqILY9J7l/shGJ5d/b3y1znaUoYjCv30O0IIHX3333330EH3333333/AOqWP8sc58iGc+56ZCDAsd9Nl5MopF62vYQX8KZjD1tQtCC2/wDff/8A30kH/wD/APffffPsBvPOKIQiozfb2OVXfYccdTYWAOEZWfK0Q4PbopC9bZwQgtfff/ffQRXffff/AD/+pMDAVwIJ+0yS1G0/PPX8012FXFVBjR222dZjfmYbEvXU2gIL/wD/APffTd/fffffvtuIQTcoRpWN1be8wz2cYTTQzcZW92ZKOPHeNdrLo5ohhvcnAwl//wD/AN9hF999/wD/AKIxEX2PQ6gvjmMMMNzEFDZ5yH61HU1O9uSjhRQnfsguaJ3IgToIL/8A/wDfaRffffeRttofXfrmitIwwwwhvQQcDj/7x9QVfyw9z35XVcFqVQhPgFTUHwAkP/8A33vf/wD/APxtpu9ZFzvtAARwxwgkadilvvvvqXaQdbzw0U8zxXT9eE00Cgh6MkAktv8A32hX338OKFOn0Xz6nZX/AOqCCGNp89J888+eDtBB99JBFNNhopvGzFPumf1AtpCS999DR/8A421mXfWCfvkPf/4wgjvUC0UpdvPPKolSVOMcccMMMAKHDo705rBL6FxAghv/AMJX/scq5J20wT7GH/8AjCAGiBoanTYQw0+vjUpAAAABFNTu+U/P/I5iUK9dA2ICB9/D9/rPSXD9Y6+6ZB//AKww58dTVlB4KAFPvtUaQQDTI/fN/wBvIIbXVs0q44ojeoIJb0H78cYt9emxL7DFX/8A7DXVhZdDgaFIE88+/q13wTX+byACCCCTnTY6w2zahEwCCS9A/wC0yvt3YOvvgaEff/600XMFZrcNVFvrnvwaDr/vvjAgggggEyh7tC/fs3wPoAk/SfY+kpNuZSFrmaAcfffTZJt7jrhxyfvvvvPvvvvvsgggABDA6E9Jxq1CidgCQQkvwv52j0grfGfsIKQQQQQcLI7/AMSc2h/777757777rIIA1UE2q0cj1ReCPx2OhJcIL8PpLabB3m2vZwCw0EE00QOEYje9/wD++++++4yyCIZoYFPSTEX8pp12gl+SXpBJCC+CrPizz1QE5e0A8w12sjoCvPP/AM//AP8A++++OAAfu9vKSbJ+dR10p1xFKhOO9VUiCCfDi62LSZM4+CUAbjMCuf8A/wD/AP8A/wA/9/7L7L7JbNmv5omWX7LaIJWldHwaRipj0COML8AIb4JSmzf4L2l6n/8A/v7Hfz3/AP8AawaMAIABT/V5h5vIIIIYQD2kH0WNHyr1UDgsL4JdoaJGkTP4LXrQXzb/APvf/wAoSFB7boiQAAAEj/rigggAANnPPaQ/ZWFaPrVQNQwvwl6qquN1AlguqJELrdsuKWTnHn9P3UpAAAAAAAAggABATbNffY1qKQDHvlPQKYwvwl66qnn3MjwuDC63C4xHUC0N949RS5QQAAAAAABCQMuDnnFfeQlqvEG0lseQNQwvglqbG630L6QuSP4rp9ShMXtQUj3/AK/5WgAAAAD4tfTZk2ElHkMJKpQyq4IuhSEIb8NaoRJ3NKa8rr/+L2mivs5//wD/AP8A/wC+OGJAAAAX+z4OSRVljDDCCCqRMf2U9oBfCS9BX14R2GHSRKCF5gAw4wUNa++//wCtuffhQADCEn08hW6/YwwQQglqqZrEilYGtAlPAFQwHYug13rhlech+1FBeN6AeTCS1RhACBHPAAZcpt4GwwwwgglrqVm4ovQOygv/AEEMO1HUFev2oIIGIbKnmFk4zO+5gFnFx60TzyzPCa9qEEMMAIIJbQBPIL6gA6Fb70Ev83yS1c7jMKoIZKIOSjUDN7p+t79u+DTzz30uUw4w0EEEAIIJYBJRJH2hAAJ7/wBArhl4ssGf6XGCCS6G6rQdAUZ9YdNpQOx599994TAAR97jBRCCCexm6CW9A+9CX98BpVvRhJZrTQFKCCOeeiORh9lXT331Am04999999hAB9rDDCCCCuNMuHW9ELAG99/CrDHxQMHXu0RmaKCSuGi+uSerDffflROqV9999a1BB9/DCCCCCxneut99vFif/wDfQfQ+5fTavG19ORpgJlnhvvjDHDCj8+BJyQPfccaJaQdf6ggggkDBfqFvfV+kv/ffQfSRz8eDJ24vO/yqgJppjkssssqh51+BQKUYQQdU9Qdf6ghnfVXfugffYqAnv/ffQ/aVXSRTVQc31PcmigJpktvjgkvFri3WG6AQQAAb1Qff/wD/AP8A7Udvs1M400xvffffQf8AsO80FBiSYOpTfYoICbK5LY4JKo6JwVuKwwzTGNhX/wD/AP8AIHEb7mWEJIa77/8A999C9/DTPV9cdJrS8852KCACauK2+K+yWr4JSRgxsLEF/wD+8xidZvvJrTindHv/AH3330H/ANpDn75E9wa3m8sh6aKASGmKyuSaivF5LbQReoX/AM8w2mRZvuMuXvtw/vv/AP8A999A999NRZhtst2huDQ8kaqGAACe2Km2yvGJMcMAlhfjHKicoOatqxazrce+/wD/AP3320H3/wDtBTJVR0tY1+D895y2KGAASGiaumXb9Hn/AN0ysggjlnsvuQWg2wBvv/8A/wB/999Bd999vD3l5pc8IFuqyxOR6uuCCACCmK+OmiaaSCCCGyO612sDaDThS+++9999999B8999/rDn1JV0894uuzXnhL2+eCCKCCCCyCCCCOSue6u1LBfjHyIee/8AffffffffQcfffffzw51QYfObmu1v7ilrAWsvjnrugggoshnuukNN5Bypx1phvv8A/wD/AP8A333/AN9C19//AP8A/wDvTrBJp85QmBinDuufQMmj+66+++22ml4ZAIXuTSXV0em//wD/AP8A9/8A/fffQXffffff/wA1O/e2WwFXR7oP7o7/AOHqWRTyy+w5NV9q+f2aitMPSv8A/wD3/wB//wDf/wD/AP8Aw/fff/8A/wD/APbQ571SULNCuDsH/wCb9oMqvf8AnDWfeaHHSUikvw6qf/8A/wD/AP8A/wD/AP8AffffQdffff8A/wD/AP8A8sPNsu2UT2hcWHiUBiCIPPN/s5Bwyw0r3/1/LM/333333333333330Hf3/8A/wDfff8A388NOeMWHnAnl5fjDNDiVniAVurZzWpnC+LaP/8A/wDfffff/wD/AP8A/fffQRf/AH33333/AP8A/fyQcXUTUYaJbg54vMD+ZDPeQLGs4C8ishz/AP8A/wDf/wD/AP8A/wD/AP8A/fffQXPffff/AH3/AP8A/wD/APvDDxFj9JI0ujnq7Ic5NYJ87Te2mLjBP/8A/wD3z3333/8A999//wD/AEP33/8A999//wD/AP33/wDvJBDRF6Bth51IMiCGqm6emqvTjDDf99999/8A/wD/AP8Afffff/f/AEnH/wD/AP8A3333/wD/APfff/7zwQQUcY//AMNPHPMIb+tOMMMMMf8A/wD/AP8A/wD/AP33/wB999//AP8A30xDX33/AP8A/f8A/wD/APfff/8A/wD/ADywwQQQw0c4wQQQQQwQQTzTffffff8A/wD/AP8A/wB9/wD/AP3n32H/xAAC/9oADAMBAAIAAwAAABAX333/AN99999999/9/wD/AH//AP8A/wD/APd9999999/9/wD/AP8A/wDf/wD3/wB/9999/wD/AP8A9999999BA5x/99tN/wD/AP3333//AN9999999/8A/wD3/wD/AP8A/wD/AP8A/wD/AP8A/wD/APffffff/fffffffffffQQP/AP8A9999/wD/AH33/wB9/wDff/8A/wD/APf/APMPOMPMLL7/AP8A/wD/AP8A/wD/AP8A/fffff8A/wB99999999jB99999t999/99999/wD/AP3/AP8A+8xzvu+dPkMASxiikt//AH3333//AP8A/ff/AP33333330EH/wB19/8A+f8A/wB99999/wD/AHnLK4r/ADgJe0kQg1NTJqkmLKy3/wD/AP8A/wDff/8A3333/wD/APff4Affffffffffffff/wD/AP7De79Sjr8cbCCCy+ueeMHecGqHKS//AP8A/wD999999999999AF/8A/wD/AN9999/9/wD/AP8A/CG4nFrQCV80JF4ww0JWjb63+94qxnOC09//APfff/ffff8A30ET33//ANt9/wD/AP33/wDiO+X8BiI9k3bskc8PO/dzeIihl6/G2CW2K3//AP8A/wB99999/wDfQQM//wD/AN9//wD/AP8A/wCxi7lCQiIbahxNJDIAAMYAMNNLvLQiImxyJtLgt/8A/wD/AP8A33//AP8AwwdffffefP8A/wD/AOzu7HwgnFu3OHCPavamfCN/uQzWQHLmbyIqyx0vilffff8A/wB9999BB/8Afffff/8A/wD7CnlwDGh7UEM1BSxgAsesDzTXrI9kFRgKKq7nX3Z+uT199999/wDfQQ/ff/ff/wD/AP8A4n/ggxpU5HMcqTttdV3LmRRFfdzjWXcj2MDQOZgzfPigdfffffffQQffffffff8A6oI2JONjlzhW3FTI3aUS0+v/ADEI4A3/ALCSN8+P6XLw0/Prtv8A33//AN9JB/8A/wD3333z6nAMMc7rDnFpBeS+s46LLIaLo9cvYMLCoffrfx3Ta8MFD6rX33/330EV3333/wA//Ui/P+M5AUyFNnOmcAMawCOSa2u27j7+nRGp0qltUI0jLka+q/8A/wD3303f333337o5eLKhqITrK9P5jAxCpK4AXcnJZQT58NfeoOlhziqXTcQtmbypf/8A/wDfYRffff8A+JIfobsgczPhyqQxzydJq3Q6enFJoKJxxRf8ONZ1TvKKVm53bzb4r/8A/wDfaRffffZZsIYu7DLWTlBHPPPefkmsSIcZSorFiNDJOEJptgUqQj0JZvVvpsqkP/8A33vf/wD/AI5s/sNrzTfTfHuPOPfbk+UIAAAAIflAtkMLGkACM7e2v+iyvCf3mWt+tv8A32hX32PvqKSq/ob3bqoAFX33UpldzYIIIA85qkH47b7rKLuSQXxWA0WGQb75T5L330NH/wDbLvxO63ld9kOAAc9xp+a3mVoICCC1YClU4xxxwwwgg9KHAcF3+1WO0D+qG/8Awlf556rd9o7nvcovAHPSwQVvRjV/rjigBYv1iAAABSV4iQq6sNqHCO1CrkrPviffw/f0302LUrzdfZYrAFPADBl9Btku9/qgELH1zzF/QTXogBTPOOXWTU1GJInm/qlvQfq78gfJE5Q/Y7tvCBPHApkwO48KgugggJ3n+hcFsdTPvPPPOasLVYRZG9wrf6kvQP5x/mLoljNfZv0vrAFOO5laJrQeGKAEIBakOgYAAMvPPPPOqbY+JGeqC4Pufvk/SeX9n9BBmo/achwsPvjo9M2upbDdbQAAAAgAAAAADPPPutxqyWuR4W5GHtbzUfkvwqz/AKKCz/o1TeN4gAIMPBhrlxHjYzgAAAACAAAAQzjKJ2S4DdKUUT2Sj6Uc6x76r8OaYb4EMeCbScPPD3/PPikSnwf570AAAAAAYwzA9Asrp2ivAg0G3/ILrWET/tn6r4Jc8ZMiPbJBzev/AD3/ALRJUvrjfcv/AGkAAADD78RWZEfp101AX7RWIKCwMVh0Oo/6p8MqaqOiY6sEH+sriBL9333333U752AwAwAyiccDfAmWSOwhOtVZR6Z17vjKv7nyr8Cqaf8ArejZ8EStn6x99s4Edw15xsWJV38+2qDzbgTVM8888oA9WqGfPHXo/Dejdq+C3OXhuyv9UU1N5EOIB9tdx4yofl06dz+jT+sBgQ088+6TN18qWoW2RGL8HD+e1q/C3+7jXcTVgA7QnBSmN0DIuN0pYE299M+LD++++88+6HKUeZ8qc9LWUnd8yr+b1q/CX/zXkVPQ9Aso4kQYGUSKKgbtXTFe5n2qT+DDz3CNb8kaNoCG5UJPkdZUkv8AtvKvgsqfExhV8mAFj4G6gX13vTISI/mcFYF++wwww5kQXIF4RK7hvLUAUyNTSG1rgnrvwwrnIshSD1CNemouAeJt+G9fffbQAD7wwwww0RlH17R+d/PPPYAFRtXtOllD8ukvQV5TCFnPOIocOefIqg6j3rQIMcRDAxw6QwzyxC1ObBauwPPvvQFMLjiUJMnsdalPAFQzPRf5McjUKmgbCCw2Cwk/gp1qfGR5Cx3/AMO3FxG4zhzzz2gBSV/HCXOv4lSr/wBBrvJcRwM4gYU8uhJND7P1I4Qku5LuPYlmH/8A7z48Li4RvPP/AEABBtUZFV7Y5P3770GM/VQwRXglkjT0UWUDrKc0PzAAtf8A2d22/wD8viY3e9MPvvv6QAAJ59kYG1imW3v/AEAeX0RSbWGLuET42V1ngbwRh0SX9MC3akXrIL6vIoBHwRz67wAAj69EAuP4XGJf3wFUF/XQQZjh1wB7513n2VoftLyCTTOXasoAAFD7n8AGxTzz3zwDRBqwCUPpYgb338Lcvu0QHGUABkVz76WU0n2nWGgBhhi/BXKEEEFB028H4jz3zzyhIp2z0MMBcJ//AN9BprblFoyEQDZpMU8thJkwwS+qzlEIGYya0BBNNmGeJ2IV9899fB29+BDHPJS/999B5lT/ADSJXUQLFJGNvKQXQHMOMMFQKLdydabXffXpYq9gFfeYghVfPBnz9QgXv/ffQ/VXRWReNeuISVvWOvCdWJAMKELqbSL86cleYEM6gougAADPJmdeALsJKuxvffffQfz7+7fRNLGgapY2PPvLYUGNMPEAFCcov4rDCPcYLVuIFPMRhReATrvbIrPv/wD330L2/wDTXh1FUY1Fwm9Q4y8eRZlkAko1Z5WBYFMiUS+G8s4wNyHF8a+Kw0pee/8AffffQf7Va8z7WLmeAKcPrHEMvPodRcWCIMfOv/rtD6IYPMMBDRopeEol5AEp3vv/AP8A999A99pxZ99dspnEjw1mdxw088eZFNVtJoUjLhQlOe8gI95rLscAFH4x3jG+/wD/AP3320H3+9G0NEVVIktHdYyCcDzjrzw63k2XHQm+QRizRl1zwGVijGKdhmbFL7//AP8Af/ffQXffbU756XZX2G7f5YldNwIFOvvLrieRUQdTfbXvvOELIHwIvOE49B3vvvffffffQfPffS1y8wUTWWP244A6i6JREPMOvvvnvHPvvvtMPHMOc9XiD14oVBv/AH33333330HH3332/MsOEmEVU+/6OwtoIT+hjASzxjDCACDRzSzqD0J0Drb416L/AP8A/wD/AN99/wDfQtff/wD/APrTbP1VVBVFNwOeoH6xG17EEU8www8pZseQHv8AeHq7t4Zut/8A/wD/APf/AP3330F3333338vFsss3mqTUK/eNeZJ5cjTs6SiCkfm5p9U3uMZ+nehLMN/3/wB//wDf/wD/AP8Aw/fff/8A/wD/AAUS152YQCZFgJXbvmp2bSRJDXXJXBBU/hjM5JjH8gxz3/8A/wD/AP8A/wB9999B1999/wD/AP8AvD3PjHP1xg5F2rA2xtxNvO//ABrlxRHACLiUiEBp80QQVfffffffffffQd/f/wD/AN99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" alt="FarmaJovi" style="height:56px; width:auto; margin-right:12px;">
+
+      <span class="badge"><span class="dot"></span> FarmaJovi • Chile</span>
+      <span class="badge">Fuente oficial: ISP (Instituto de Salud Pública)</span>
+      <span class="badge">Listados de Bioequivalencia</span>
+    </div>
+
+    <h1>Listados de Bioequivalencia publicados por el ISP (Chile) – Actualizados</h1>
+    <p class="subtitle">
+      Esta web fue creada para <strong>FarmaJovi</strong> para consultar de forma rápida los listados oficiales del <strong>ISP</strong>
+      que aplican en <strong>Chile</strong>. Se presentan en dos secciones: <strong>Liberación Convencional (LC)</strong> y
+      <strong>Liberación Modificada / No Convencional (LM/LNC)</strong>. Usa el buscador para filtrar al instante.
+    </p>
+  </header>
+
+  <main class="panel">
+    <div class="controls">
+      <div class="search">
+        <span class="icon">🔎</span>
+        <input id="q" type="search" placeholder="Busca por principio activo, forma farmacéutica, concentración, titular, etc. (filtra la pestaña activa)"/>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Secciones">
+        <button class="tabbtn active" data-tab="lc" role="tab" aria-selected="true">LC — Liberación Convencional</button>
+        <button class="tabbtn" data-tab="lm" role="tab" aria-selected="false">LM/LNC — Liberación Modificada</button>
+      </div>
+
+      <div class="meta">
+        <span class="pill" id="count">Mostrando: —</span>
+        <span class="pill">Aplica a Chile 🇨🇱</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="hint">Tip: prueba “metformina”, “losartán”, “comprimidos”, “cápsulas”… Filtra en vivo sin recargar.</div>
+
+      <section id="tab-lc" class="tab active" aria-label="Liberación Convencional">
+        <div class="tablewrap" id="wrap-lc">
+          <table id="lc-main">
+<thead><tr><th>N</th><th>Principio activo</th><th>Plazo/Estado</th><th>Obs</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ABACAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>2</td><td>ABACAVIR//DOLUTEGRAVIR//LAMIVUDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>3</td><td>ABACAVIR//LAMIVUDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>4</td><td>ABEMACICLIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>5</td><td>ABIRATERONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>6</td><td>ABROCITINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>7</td><td>ACENOCUMAROL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>8</td><td>ACETAZOLAMIDA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>9</td><td>ACICLOVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>10</td><td>ACIDO ACETILSALICILICO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>11</td><td>ACIDO ACETILSALICILICO//ATORVASTATINA//RAMIPRIL</td><td>27-11-2026</td><td></td></tr>
+<tr><td>12</td><td>ACIDO ALENDRONICO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>13</td><td>ACIDO CLAVULANICO//AMOXICILINA</td><td>Plazo vencido</td><td>*</td></tr>
+<tr><td>14</td><td>ACIDO FOLICO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>15</td><td>ACIDO IBANDRONICO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>16</td><td>ACIDO MEFENAMICO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>17</td><td>ACIDO TRANEXAMICO</td><td>30-09-2027</td><td></td></tr>
+<tr><td>18</td><td>ACIDO URSODEOXICOLICO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>19</td><td>ACIDO VALPROICO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>20</td><td>ALBENDAZOL</td><td>30-09-2027</td><td></td></tr>
+<tr><td>21</td><td>ALECTINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>22</td><td>ALOPURINOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>23</td><td>ALPELISIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>24</td><td>ALPRAZOLAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>25</td><td>AMANTADINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>26</td><td>AMBRISENTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>27</td><td>AMIODARONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>28</td><td>AMITRIPTILINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>29</td><td>AMITRIPTILINA//CLORDIAZEPOXIDO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>30</td><td>AMLODIPINO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>31</td><td>AMLODIPINO//IRBESARTAN</td><td>27-11-2026</td><td></td></tr>
+<tr><td>32</td><td>AMLODIPINO//ATORVASTATINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>33</td><td>AMLODIPINO//HIDROCLOROTIAZIDA//VALSARTAN</td><td>30-09-2027</td><td></td></tr>
+<tr><td>34</td><td>AMLODIPINO//OLMESARTAN MEDOXOMILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>35</td><td>AMLODIPINO//PERINDOPRIL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>36</td><td>AMLODIPINO//VALSARTAN</td><td>30-09-2027</td><td></td></tr>
+<tr><td>37</td><td>AMOXICILINA</td><td>Plazo vencido</td><td>*</td></tr>
+<tr><td>38</td><td>ANAGRELIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>39</td><td>ANASTROZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>40</td><td>APALUTAMIDA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>41</td><td>APREPITANT</td><td>27-11-2026</td><td></td></tr>
+<tr><td>42</td><td>ARIPIPRAZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>43</td><td>ASCIMINIB CLORHIDRATO</td><td>27-11-2026</td><td></td></tr>
+<tr><td>44</td><td>ASUNAPREVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>45</td><td>ATAZANAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>46</td><td>ATAZANAVIR//COBICISTAT</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>47</td><td>ATENOLOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>48</td><td>ATOMOXETINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>49</td><td>ATORVASTATINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>50</td><td>ATORVASTATINA//EZETIMIBA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>51</td><td>ATOVACUONA//PROGUANIL</td><td>27-11-2026</td><td></td></tr>
+<tr><td>52</td><td>AXITINIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>53</td><td>AZACITIDINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>54</td><td>AZATIOPRINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>55</td><td>AZITROMICINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>56</td><td>BACLOFENO</td><td>30-09-2027</td><td></td></tr>
+<tr><td>57</td><td>BALOXAVIR MARBOXIL</td><td>27-11-2026</td><td></td></tr>
+<tr><td>58</td><td>BARICITINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>59</td><td>BENSERAZIDA//LEVODOPA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>60</td><td>BETAHISTINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>61</td><td>BICALUTAMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>62</td><td>BICTEGRAVIR//EMTRICITABINA//TENOFOVIR ALAFENAMIDA FUMARATO</td><td>27-11-2026</td><td></td></tr>
+<tr><td>63</td><td>BINIMETINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>64</td><td>BIPERIDENO</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>65</td><td>BISOPROLOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>66</td><td>BISOPROLOL//HIDROCLOROTIAZIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>67</td><td>BOSENTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>68</td><td>BROMAZEPAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>69</td><td>BROMOCRIPTINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>70</td><td>BUSULFANO</td><td>27-11-2026</td><td></td></tr>
+<tr><td>71</td><td>CABERGOLINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>72</td><td>CABOTEGRAVIR</td><td>27-11-2026</td><td></td></tr>
+<tr><td>73</td><td>CANAGLIFLOZINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>74</td><td>CANDESARTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>75</td><td>CANDESARTAN//HIDROCLOROTIAZIDA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>76</td><td>CAPECITABINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>77</td><td>CAPTOPRIL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>78</td><td>CARBAMAZEPINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>79</td><td>CARBIDOPA//ENTACAPONA//LEVODOPA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>80</td><td>CARBIDOPA//LEVODOPA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>81</td><td>CARBONATO DE LITIO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>82</td><td>CARVEDILOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>83</td><td>CEFADROXILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>84</td><td>CEFALEXINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>85</td><td>CEFIXIMA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>86</td><td>CEFPODOXIMA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>87</td><td>CEFUROXIMA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>88</td><td>CELECOXIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>89</td><td>CERITINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>90</td><td>CETIRIZINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>91</td><td>CICLOBENZAPRINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>92</td><td>CICLOFOSFAMIDA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>93</td><td>CICLOSPORINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>94</td><td>CILOSTAZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>95</td><td>CINACALCET</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>96</td><td>CINARIZINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>97</td><td>CIPROFIBRATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>98</td><td>CIPROFLOXACINO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>99</td><td>CIPROTERONA//ETINILESTRADIOL</td><td>30-09-2027</td><td></td></tr>
+<tr><td>100</td><td>CITALOPRAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>101</td><td>CLADRIBINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>102</td><td>CLARITROMICINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>103</td><td>CLIDINIO BROMURO//CLORDIAZEPOXIDO</td><td>30-09-2027</td><td></td></tr>
+<tr><td>104</td><td>CLINDAMICINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>105</td><td>CLOBAZAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>106</td><td>CLOMIFENO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>107</td><td>CLOMIPRAMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>108</td><td>CLONAZEPAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>109</td><td>CLONIDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>110</td><td>CLONIXINATO DE LISINA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>111</td><td>CLOPIDOGREL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>112</td><td>CLORFENAMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>113</td><td>CLORMADINONA//ETINILESTRADIOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>114</td><td>CLORPROMAZINA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>115</td><td>CLORTALIDONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>116</td><td>CLORZOXAZONA//PARACETAMOL</td><td>30-09-2027</td><td></td></tr>
+<tr><td>117</td><td>CLOTIAZEPAM</td><td>30-09-2027</td><td>*</td></tr>
+<tr><td>118</td><td>CLOXACILINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>119</td><td>CLOZAPINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>120</td><td>COBICISTAT//DARUNAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>121</td><td>COBICISTAT//ELVITEGRAVIR//EMTRICITABINA//TENOFOVIR ALAFENAMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>122</td><td>COBICISTAT//ELVITEGRAVIR//EMTRICITABINA//TENOFOVIR DISOPROXIL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>123</td><td>COBIMETINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>124</td><td>CODEINA//PARACETAMOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>125</td><td>COLCHICINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>126</td><td>CRIZOTINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>127</td><td>DABIGATRAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>128</td><td>DABRAFENIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>129</td><td>DACLATASVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>130</td><td>DAROLUTAMIDA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>131</td><td>DARUNAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>132</td><td>DASABUVIR//OMBITASVIR//PARITAPREVIR//RITONAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>133</td><td>DASATINIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>134</td><td>DEFERASIROX</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>135</td><td>DEFLAZACORT</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>136</td><td>DESLORATADINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>137</td><td>DESMOPRESINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>138</td><td>DESOGESTREL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>139</td><td>DESOGESTREL//ETINILESTRADIOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>140</td><td>DEUTETRABENAZINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>141</td><td>DEXAMETASONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>142</td><td>DEXMETILFENIDATO</td><td>30-09-2027</td><td></td></tr>
+<tr><td>143</td><td>DIAZEPAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>144</td><td>DICLOFENACO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>145</td><td>DIDROGESTERONA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>146</td><td>DIENOGEST</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>147</td><td>DIENOGEST//ESTRADIOL VALERATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>148</td><td>DIENOGEST//ETINILESTRADIOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>149</td><td>DIFENIDOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>150</td><td>DIGOXINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>151</td><td>DILTIAZEM</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>152</td><td>DIOSMINA//HESPERIDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>153</td><td>DISULFIRAM</td><td>30-09-2027</td><td></td></tr>
+<tr><td>154</td><td>DOLUTEGRAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>155</td><td>DOLUTEGRAVIR//LAMIVUDINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>156</td><td>DOLUTEGRAVIR//RILPIVIRINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>157</td><td>DOMPERIDONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>158</td><td>DONEPEZILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>159</td><td>DORAVIRINA//LAMIVUDINA//TENOFOVIR DISOPROXIL FUMARATO</td><td>27-11-2026</td><td></td></tr>
+<tr><td>160</td><td>DOXAZOSINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>161</td><td>DOXICICLINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>162</td><td>DROSPIRENONA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>163</td><td>DROSPIRENONA//ESTETROL</td><td>27-11-2026</td><td></td></tr>
+<tr><td>164</td><td>DROSPIRENONA//ETINILESTRADIOL</td><td>30-09-2027</td><td></td></tr>
+<tr><td>165</td><td>DUTASTERIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>166</td><td>EFAVIRENZ</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>167</td><td>EFAVIRENZ//EMTRICITABINA//TENOFOVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>168</td><td>EFAVIRENZ//LAMIVUDINA//TENOFOVIR DISOPROXIL FUMARATO</td><td>27-11-2026</td><td></td></tr>
+<tr><td>169</td><td>ELETRIPTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>170</td><td>ELTROMBOPAG</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>171</td><td>EMPAGLIFLOZINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>172</td><td>EMTRICITABINA//RILPIVIRINA//TENOFOVIR ALAFENAMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>173</td><td>EMTRICITABINA//TENOFOVIR ALAFENAMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>174</td><td>EMTRICITABINA//TENOFOVIR DISOPROXIL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>175</td><td>ENALAPRIL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>176</td><td>ENALAPRIL//HIDROCLOROTIAZIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>177</td><td>ENCORAFENIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>178</td><td>ENTECAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>179</td><td>ENTRECTINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>180</td><td>ENZALUTAMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>181</td><td>ERDAFITINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>182</td><td>ERITROMICINA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>183</td><td>ESCITALOPRAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>184</td><td>ESPIRONOLACTONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>185</td><td>ESTAVUDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>186</td><td>ESTRADIOL</td><td>30-09-2027</td><td></td></tr>
+<tr><td>187</td><td>ESTROGENOS CONJUGADOS</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>188</td><td>ESZOPICLONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>189</td><td>ETAMBUTOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>190</td><td>ETINILESTRADIOL//GESTODENO</td><td>30-09-2027</td><td></td></tr>
+<tr><td>191</td><td>ETINILESTRADIOL//LEVONORGESTREL</td><td>30-09-2027</td><td></td></tr>
+<tr><td>192</td><td>ETORICOXIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>193</td><td>ETRAVIRINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>194</td><td>EVEROLIMUS</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>195</td><td>EXEMESTANO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>196</td><td>EZETIMIBA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>197</td><td>EZETIMIBA//SIMVASTATINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>198</td><td>FAMOTIDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>199</td><td>FENITOINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>200</td><td>FENOFIBRATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>201</td><td>FENOFIBRATO//PRAVASTATINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>202</td><td>FENOFIBRATO//SIMVASTATINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>203</td><td>FENTANILO</td><td>27-11-2026</td><td></td></tr>
+<tr><td>204</td><td>FENTERMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>205</td><td>FEXOFENADINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>206</td><td>FEXUPRAZAN</td><td>27-11-2026</td><td></td></tr>
+<tr><td>207</td><td>FINASTERIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>208</td><td>FINERENONA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>209</td><td>FINGOLIMOD</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>210</td><td>FLAVOXATO</td><td>30-09-2027</td><td></td></tr>
+<tr><td>211</td><td>FLUCLOXACILINA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>212</td><td>FLUCONAZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>213</td><td>FLUDROCORTISONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>214</td><td>FLUNARIZINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>215</td><td>FLUOXETINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>216</td><td>FLUPENTIXOL</td><td>27-11-2026</td><td></td></tr>
+<tr><td>217</td><td>FLUTAMIDA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>218</td><td>FLUVOXAMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>219</td><td>FOSAMPRENAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>220</td><td>FUROSEMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>221</td><td>GABAPENTINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>222</td><td>GEMFIBROZILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>223</td><td>GLIBENCLAMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>224</td><td>GLIBENCLAMIDA//METFORMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>225</td><td>GLIMEPIRIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>226</td><td>GLIMEPIRIDA//METFORMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>227</td><td>GRANISETRON</td><td>27-11-2026</td><td></td></tr>
+<tr><td>228</td><td>GRISEOFULVINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>229</td><td>HALOPERIDOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>230</td><td>HIDRALAZINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>231</td><td>HIDROCLOROTIAZIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>232</td><td>HIDROCLOROTIAZIDA//NEBIVOLOL</td><td>27-11-2026</td><td></td></tr>
+<tr><td>233</td><td>HIDROCLOROTIAZIDA//IRBESARTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>234</td><td>HIDROCLOROTIAZIDA//LISINOPRIL</td><td>30-09-2027</td><td></td></tr>
+<tr><td>235</td><td>HIDROCLOROTIAZIDA//LOSARTAN</td><td>30-09-2027</td><td></td></tr>
+<tr><td>236</td><td>HIDROCLOROTIAZIDA//OLMESARTAN MEDOXOMILO</td><td>30-09-2027</td><td></td></tr>
+<tr><td>237</td><td>HIDROCLOROTIAZIDA//TELMISARTAN</td><td>30-09-2027</td><td></td></tr>
+<tr><td>238</td><td>HIDROCLOROTIAZIDA//TRIAMTERENO</td><td>30-09-2027</td><td></td></tr>
+<tr><td>239</td><td>HIDROCLOROTIAZIDA//VALSARTAN</td><td>30-09-2027</td><td></td></tr>
+<tr><td>240</td><td>HIDROSMINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>241</td><td>HIDROXICARBAMIDA (HIDROXIUREA)</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>242</td><td>HIDROXICLOROQUINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>243</td><td>HIDROXIZINA CLORHIDRATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>244</td><td>HIDROXIZINA PAMOATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>245</td><td>IBUPROFENO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>246</td><td>IMATINIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>247</td><td>IMIDAFENACINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>248</td><td>IMIPRAMINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>249</td><td>INDAPAMIDA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>250</td><td>INDAPAMIDA//PERINDOPRIL ARGININA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>251</td><td>INDINAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>252</td><td>INDOMETACINA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>253</td><td>IRBESARTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>254</td><td>ISAVUCONAZONIO</td><td>27-11-2026</td><td></td></tr>
+<tr><td>255</td><td>ISONIAZIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>256</td><td>ISOSORBIDA DINITRATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>257</td><td>ISOTRETINOINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>258</td><td>ITRACONAZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>259</td><td>IVABRADINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>260</td><td>IXAZOMIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>261</td><td>KETOCONAZOL</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>262</td><td>KETOPROFENO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>263</td><td>KETOROLACO TROMETAMOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>264</td><td>LACOSAMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>265</td><td>LAMIVUDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>266</td><td>LAMIVUDINA//ZIDOVUDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>267</td><td>LAMOTRIGINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>268</td><td>LEDIPASVIR//SOFOSBUVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>269</td><td>LEFLUNOMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>270</td><td>LENALIDOMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>271</td><td>LENVATINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>272</td><td>LETROZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>273</td><td>LEVETIRACETAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>274</td><td>LEVOCETIRIZINA</td><td>Plazo vencido</td><td>*</td></tr>
+<tr><td>275</td><td>LEVODROPROPIZINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>276</td><td>LEVOFLOXACINO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>277</td><td>LEVOMEPROMAZINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>278</td><td>LEVONORGESTREL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>279</td><td>LEVOSULPIRIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>280</td><td>LEVOTIROXINA SODICA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>281</td><td>LEVOTIROXINA SODICA//LIOTIRONINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>282</td><td>LINAGLIPTINA//METFORMINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>283</td><td>LINEZOLIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>284</td><td>LISINOPRIL</td><td>30-09-2027</td><td></td></tr>
+<tr><td>285</td><td>LOPERAMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>286</td><td>LOPINAVIR//RITONAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>287</td><td>LORATADINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>288</td><td>LORAZEPAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>289</td><td>LORCASERINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>290</td><td>LORLATINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>291</td><td>LOSARTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>292</td><td>LOVASTATINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>293</td><td>MARAVIROC</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>294</td><td>MEBENDAZOL</td><td>Plazo vencido</td><td>*</td></tr>
+<tr><td>295</td><td>MEBEVERINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>296</td><td>MEDROXIPROGESTERONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>297</td><td>MEFLOQUINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>298</td><td>MELFALAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>299</td><td>MELOXICAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>300</td><td>MEMANTINA</td><td>Plazo vencido</td><td>*</td></tr>
+<tr><td>301</td><td>MERCAPTOPURINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>302</td><td>MESNA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>303</td><td>METAMIZOL SODICO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>304</td><td>METFORMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>305</td><td>METFORMINA//VILDAGLIPTINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>306</td><td>METFORMINA/ROSIGLITAZONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>307</td><td>METILDOPA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>308</td><td>METILFENIDATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>309</td><td>METILPREDNISOLONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>310</td><td>METOCLOPRAMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>311</td><td>METOTREXATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>312</td><td>METRONIDAZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>313</td><td>MICOFENOLATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>314</td><td>MIDAZOLAM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>315</td><td>MINOCICLINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>316</td><td>MIRTAZAPINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>317</td><td>MODAFINILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>318</td><td>MONTELUKAST</td><td>Plazo vencido</td><td>*</td></tr>
+<tr><td>319</td><td>MOXIFLOXACINO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>320</td><td>NAPROXENO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>321</td><td>NARATRIPTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>322</td><td>NEBIVOLOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>323</td><td>NERATINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>324</td><td>NETUPITANT//PALONOSETRON</td><td>27-11-2026</td><td></td></tr>
+<tr><td>325</td><td>NEVIRAPINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>326</td><td>NIFEDIPINO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>327</td><td>NIFURTIMOX</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>328</td><td>NILOTINIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>329</td><td>NIMODIPINO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>330</td><td>NINTEDANIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>331</td><td>NISTATINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>332</td><td>NITISINONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>333</td><td>NITRENDIPINO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>334</td><td>NITROFURANTOINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>335</td><td>NOMEGESTROL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>336</td><td>OLANZAPINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>337</td><td>OLAPARIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>338</td><td>OLMESARTAN MEDOXOMILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>339</td><td>ONDANSETRON</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>340</td><td>ORLISTAT</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>341</td><td>OSELTAMIVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>342</td><td>OSIMERTINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>343</td><td>OXCARBAZEPINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>344</td><td>OXIBUTININA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>345</td><td>OXICODONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>346</td><td>PARACETAMOL</td><td>Plazo vencido</td><td>*</td></tr>
+<tr><td>347</td><td>PARACETAMOL//TRAMADOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>348</td><td>PAROXETINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>349</td><td>PAZOPANIB</td><td>30-09-2027</td><td></td></tr>
+<tr><td>350</td><td>PERAMPANEL</td><td>27-11-2026</td><td></td></tr>
+<tr><td>351</td><td>PIOGLITAZONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>352</td><td>PIRFENIDONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>353</td><td>PIRIDOSTIGMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>354</td><td>PIRIMETAMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>355</td><td>PIROXICAM</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>356</td><td>PITAVASTATINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>357</td><td>POMALIDOMIDA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>358</td><td>PONESIMOD</td><td>27-11-2026</td><td></td></tr>
+<tr><td>359</td><td>PRAMIPEXOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>360</td><td>PRAZICUANTEL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>361</td><td>PREDNISONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>362</td><td>PREGABALINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>363</td><td>PROPAFENONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>364</td><td>PROPILTIOURACILO</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>365</td><td>PROPRANOLOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>366</td><td>QUETIAPINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>367</td><td>QUINAPRIL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>368</td><td>RALTEGRAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>369</td><td>RAMIPRIL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>370</td><td>RANITIDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>371</td><td>RASAGILINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>372</td><td>REGORAFENIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>373</td><td>RIBAVIRINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>374</td><td>RIBOCICLIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>375</td><td>RIFAMPICINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>376</td><td>RIFAXIMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>377</td><td>RILPIVIRINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>378</td><td>RILUZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>379</td><td>RIOCIGUAT</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>380</td><td>RISPERIDONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>381</td><td>RITONAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>382</td><td>RIVAROXABAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>383</td><td>RIVASTIGMINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>384</td><td>RIZATRIPTAN</td><td>27-11-2026</td><td></td></tr>
+<tr><td>385</td><td>ROFLUMILAST</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>386</td><td>ROSUVASTATINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>387</td><td>ROXITROMICINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>388</td><td>RUFINAMIDA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>389</td><td>RUXOLITINIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>390</td><td>SALBUTAMOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>391</td><td>SAPROPTERINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>392</td><td>SAQUINAVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>393</td><td>SELEXIPAG</td><td>27-11-2026</td><td></td></tr>
+<tr><td>394</td><td>SERTRALINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>395</td><td>SEVELAMER</td><td>30-09-2027</td><td></td></tr>
+<tr><td>396</td><td>SILDENAFILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>397</td><td>SIMVASTATINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>398</td><td>SIPONIMOD</td><td>27-11-2026</td><td></td></tr>
+<tr><td>399</td><td>SIROLIMUS</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>400</td><td>SITAGLIPTINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>401</td><td>SOFOSBUVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>402</td><td>SOFOSBUVIR//VELPATASVIR//VOXILAPREVIR</td><td>27-11-2026</td><td></td></tr>
+<tr><td>403</td><td>SOFOSBUVIR//VELPATASVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>404</td><td>SOLIFENACINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>405</td><td>SORAFENIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>406</td><td>SULFAMETOXAZOL//TRIMETOPRIMA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>407</td><td>SULFASALAZINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>408</td><td>SULPIRIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>409</td><td>SUNITINIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>410</td><td>TACROLIMUS</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>411</td><td>TADALAFILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>412</td><td>TAFAMIDIS</td><td>27-11-2026</td><td></td></tr>
+<tr><td>413</td><td>TALAZOPARIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>414</td><td>TALIDOMIDA</td><td>30-09-2027</td><td></td></tr>
+<tr><td>415</td><td>TAMOXIFENO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>416</td><td>TAMSULOSINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>417</td><td>TAPENTADOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>418</td><td>TELMISARTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>419</td><td>TEMOZOLOMIDA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>420</td><td>TENOFOVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>421</td><td>TERBINAFINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>422</td><td>TETRABENAZINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>423</td><td>TETRACICLINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>424</td><td>TIAMAZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>425</td><td>TIBOLONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>426</td><td>TINIDAZOL</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>427</td><td>TIOGUANINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>428</td><td>TIORIDAZINA</td><td>Exigencia suspendida</td><td></td></tr>
+<tr><td>429</td><td>TIZANIDINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>430</td><td>TOLTERODINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>431</td><td>TOPIRAMATO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>432</td><td>TRAMADOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>433</td><td>TRAMETINIB</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>434</td><td>TRAZODONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>435</td><td>TRETINOINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>436</td><td>TRIHEXIFENIDILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>437</td><td>TRIMEBUTINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>438</td><td>ULIPRISTAL</td><td>27-11-2026</td><td></td></tr>
+<tr><td>439</td><td>VALACICLOVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>440</td><td>VALGANCICLOVIR</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>441</td><td>VALSARTAN</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>442</td><td>VALSARTAN SACUBITRILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>443</td><td>VEMURAFENIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>444</td><td>VENETOCLAX</td><td>27-11-2026</td><td></td></tr>
+<tr><td>445</td><td>VENLAFAXINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>446</td><td>VERAPAMILO</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>447</td><td>VERICIGUAT</td><td>27-11-2026</td><td></td></tr>
+<tr><td>448</td><td>VIGABATRINA</td><td>27-11-2026</td><td></td></tr>
+<tr><td>449</td><td>VISMODEGIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>450</td><td>VORICONAZOL</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>451</td><td>WARFARINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>452</td><td>ZANUBRUTINIB</td><td>27-11-2026</td><td></td></tr>
+<tr><td>453</td><td>ZIDOVUDINA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>454</td><td>ZIPRASIDONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>455</td><td>ZOLPIDEM</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>456</td><td>ZOPICLONA</td><td>Plazo vencido</td><td></td></tr>
+<tr><td>457</td><td>ZUCLOPENTIXOL</td><td>27-11-2026</td><td></td></tr>
+</tbody>
+</table>
+        </div>
+      </section>
+
+      <section id="tab-lm" class="tab" aria-label="Liberación Modificada">
+        <div class="tablewrap" id="wrap-lm">
+          <table id="lnc-main">
+<thead><tr><th>N</th><th>Principio activo</th><th>Tipo de liberación</th><th>Plazo/Estado</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>ACIDO ACETILSALICILICO</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>2</td><td>ACIDO VALPROICO</td><td>prolongada y retardada</td><td>30-09-2027</td></tr>
+<tr><td>3</td><td>ALPRAZOLAM</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>4</td><td>AMLODIPINO//INDAPAMIDA</td><td>prolongada</td><td>27-11-2026</td></tr>
+<tr><td>5</td><td>ANFEBUTAMONA CLORHIDRATO (BUPROPIÓN)</td><td>prolongada</td><td>30-09-2027</td></tr>
+<tr><td>6</td><td>ANFEBUTAMONA CLORHIDRATO (BUPROPIÓN)//NALTREXONA</td><td>prolongada</td><td>27-11-2026</td></tr>
+<tr><td>7</td><td>BENSERAZIDA//LEVODOPA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>8</td><td>CARBAMAZEPINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>9</td><td>CICLOBENZAPRINA</td><td>prolongada</td><td>30-09-2027</td></tr>
+<tr><td>10</td><td>CIPROFLOXACINO</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>11</td><td>CLARITROMICINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>12</td><td>CLOMIPRAMINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>13</td><td>DESVENLAFAXINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>14</td><td>DICLOFENACO</td><td>prolongada y retardada</td><td>30-09-2027</td></tr>
+<tr><td>15</td><td>DIDANOSINA</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>16</td><td>DILTIAZEM</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>17</td><td>DIROXIMEL</td><td>retardada</td><td>27-11-2026</td></tr>
+<tr><td>18</td><td>DOXAZOSINA</td><td>Osmotica</td><td>27-11-2026</td></tr>
+<tr><td>19</td><td>DOXICICLINA</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>20</td><td>DULOXETINA</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>21</td><td>DUTASTERIDA//TAMSULOSINA</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>22</td><td>ESOMEPRAZOL</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>23</td><td>FAMPRIDINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>24</td><td>FELODIPINO</td><td>prolongada</td><td>27-11-2026</td></tr>
+<tr><td>25</td><td>FENITOINA</td><td>prolongada y rapida</td><td>Plazo vencido</td></tr>
+<tr><td>26</td><td>FENOFIBRATO DE COLINA</td><td>prolongada y retardada</td><td>27-11-2026</td></tr>
+<tr><td>27</td><td>GALANTAMINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>28</td><td>GLICLAZIDA</td><td>prolongada</td><td>27-11-2026</td></tr>
+<tr><td>29</td><td>INDAPAMIDA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>30</td><td>KETOPROFENO</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>31</td><td>LAMOTRIGINA</td><td>retardada</td><td>Exigencia suspendida</td></tr>
+<tr><td>32</td><td>LANSOPRAZOL</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>33</td><td>LEVETIRACETAM</td><td>prolongada</td><td>30-09-2027</td></tr>
+<tr><td>34</td><td>LITIO CARBONATO</td><td>prolongada</td><td>30-09-2027</td></tr>
+<tr><td>35</td><td>MEBEVERINA</td><td>prolongada</td><td>30-09-2027</td></tr>
+<tr><td>36</td><td>MESALAZINA</td><td>prolongada y retardada</td><td>30-09-2027</td></tr>
+<tr><td>37</td><td>METFORMINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>38</td><td>METFORMINA//SAXAGLIPTINA</td><td>prolongada</td><td>27-11-2026</td></tr>
+<tr><td>39</td><td>METFORMINA//SITAGLIPTINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>40</td><td>METILFENIDATO</td><td>prolongada y repetida</td><td>Plazo vencido</td></tr>
+<tr><td>41</td><td>METOPROLOL</td><td>prolongada</td><td>27-11-2026</td></tr>
+<tr><td>42</td><td>MICOFENOLATO</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>43</td><td>MORFINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>44</td><td>NIFEDIPINO</td><td>Osmotica</td><td>30-09-2027</td></tr>
+<tr><td>45</td><td>OMEPRAZOL</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>46</td><td>OXIBUTININA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>47</td><td>OXICODONA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>48</td><td>PANTOPRAZOL</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>49</td><td>PARACETAMOL</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>50</td><td>PAROXETINA</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>51</td><td>PRAMIPEXOL</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>52</td><td>QUETIAPINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>53</td><td>SULFASALAZINA</td><td>retardada</td><td>Plazo vencido</td></tr>
+<tr><td>54</td><td>TACROLIMUS</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>55</td><td>TAMSULOSINA</td><td>prolongada y retardada</td><td>Plazo vencido</td></tr>
+<tr><td>56</td><td>TAPENTADOL</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>57</td><td>TOLTERODINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>58</td><td>TRAMADOL</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>59</td><td>TRAZODONA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>60</td><td>TRIMEBUTINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>61</td><td>UPADACITINIB</td><td>prolongada</td><td>27-11-2026</td></tr>
+<tr><td>62</td><td>VENLAFAXINA</td><td>prolongada</td><td>Plazo vencido</td></tr>
+<tr><td>63</td><td>VERAPAMILO</td><td>prolongada</td><td>27-11-2026</td></tr>
+<tr><td>64</td><td>ZOLPIDEM</td><td>prolongada</td><td>30-09-2027</td></tr>
+</tbody>
+</table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="footer">
+    <strong>Nota:</strong> Esta página organiza información del ISP para facilitar su consulta en farmacia. Mantén siempre respaldo con los documentos oficiales.
+  </div>
+
+  <script>
+    const q = document.getElementById('q');
+    const tabButtons = Array.from(document.querySelectorAll('.tabbtn'));
+    const tabs = {
+      lc: document.getElementById('tab-lc'),
+      lm: document.getElementById('tab-lm')
+    };
+    const countEl = document.getElementById('count');
+
+    function activeKey() {
+      return tabButtons.find(b => b.classList.contains('active')).dataset.tab;
+    }
+
+    function getActiveTable() {
+      const key = activeKey();
+      return tabs[key].querySelector('table');
+    }
+
+    function normalize(s) {
+      return (s || '')
+        .toString()
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function updateCount(table) {
+      if (!table) {
+        countEl.textContent = "Mostrando: —";
+        return;
+      }
+      const rows = Array.from(table.querySelectorAll('tbody tr'));
+      const visibleCount = rows.filter(r => !r.classList.contains('hidden')).length;
+      const total = rows.length;
+      countEl.textContent = "Mostrando: " + visibleCount + " de " + total;
+    }
+
+    function filterTable() {
+      const table = getActiveTable();
+      if (!table) return;
+
+      const term = normalize(q.value);
+      const rows = Array.from(table.querySelectorAll('tbody tr'));
+
+      rows.forEach(row => {
+        const text = normalize(row.innerText);
+        const match = term === '' || text.includes(term);
+        row.classList.toggle('hidden', !match);
+      });
+
+      updateCount(table);
+    }
+
+    function activateTab(key) {
+      tabButtons.forEach(b => {
+        const isActive = b.dataset.tab === key;
+        b.classList.toggle('active', isActive);
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+      Object.entries(tabs).forEach(([k, el]) => {
+        el.classList.toggle('active', k === key);
+      });
+      filterTable();
+      q.focus();
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+    });
+
+    q.addEventListener('input', filterTable);
+
+    function ensureTbody(table) {
+      if (!table) return;
+      const hasTbody = table.querySelector('tbody');
+      if (!hasTbody) {
+        const tb = document.createElement('tbody');
+        const rows = Array.from(table.querySelectorAll('tr'));
+        const thead = table.querySelector('thead');
+        if (!thead && rows.length) {
+          const first = rows.shift();
+          const th = document.createElement('thead');
+          th.appendChild(first);
+          table.insertBefore(th, table.firstChild);
+        }
+        rows.forEach(r => tb.appendChild(r));
+        table.appendChild(tb);
+      }
+    }
+
+    ensureTbody(tabs.lc.querySelector('table'));
+    ensureTbody(tabs.lm.querySelector('table'));
+
+    filterTable();
+  </script>
+</body>
+</html>
